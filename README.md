@@ -1,4 +1,6 @@
-# Northbridge HMS (React)
+<<<<<<< HEAD
+
+# Shervin HMS (React)
 
 The front end for the Hospital Management System, built from the HMS wireframes:
 admin, patients, appointments, outpatient visits (OPD), and the inpatient module (admission, wards & beds,
@@ -46,6 +48,7 @@ longer than the token lasts.
 Sign in with an account that has the role. What each role sees follows the permissions saved in the backend.
 
 A good walkthrough of an admission:
+
 1. **Doctor** → My inpatients → Request admission.
 2. **Admission Staff** → Admission requests → open the request → Approve → Reserve a bed → Admit patient.
 3. **Nurse Supervisor** → Nurse assignments → Assign nurse. The nurse gets a notification.
@@ -98,3 +101,11 @@ src/Layout.jsx             sidebar + top bar
 src/pages/...              screens
 src/components/...         form dialog, bed and patient pickers, report concern, alert table
 ```
+
+=======
+
+# shervinHMS
+
+A web-based Hospital Management System built with Java Spring Boot, featuring patient management, appointment scheduling, outpatient and inpatient workflows, electronic medical records, bed management, and dynamic role-based access control.
+
+> > > > > > > 1e030b1101ae9a80133f2d51d25a7ee403b3da38
