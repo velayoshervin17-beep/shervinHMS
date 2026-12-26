@@ -1,0 +1,42 @@
+// What each permission allows, for the cards on the Roles & permissions page. Keep it the same as the @rbac.can(...) rules in the backend.
+// read is VIEW, write is WRITE (add and change), and special is MANAGE: [name, text]. One that is left out does nothing in that module.
+export const PERMISSION_GROUPS = [
+  ['Front office', {
+    PATIENTS: { label: 'Patients', read: 'See the patient list, patient records and photos.', write: 'Register a patient, and update their details or photo.' },
+    PATIENT_IDS: { label: 'Patient IDs', read: 'See the ID cards, open the pictures and show full numbers.', write: 'Add, change or remove IDs.' },
+    MEDICAL_RECORDS: { label: 'Medical records', read: 'See allergies, patient flags, medical history, clinical notes and documents.', write: 'Add and correct allergies, flags and history. Upload and delete documents. Doctors can also add clinical notes.',
+      special: ['Add clinical notes as a non-doctor', 'For staff who enter notes but are not doctors. Also turns on Write.'], specialNeedsWrite: true },
+    APPOINTMENTS: { label: 'Appointments', read: 'See appointments, doctor schedules and free time slots. With Patients, also the records that may match an online guest.', write: 'Book an appointment, then confirm, reschedule, check in, complete, cancel or mark it as no-show. Link an online guest to a patient record.',
+      special: ['Set doctors’ schedules', 'Add and change the days and hours a doctor is available.'] },
+    OUTPATIENT_VISITS: { label: 'Outpatient visits', read: 'See OPD visits, consultation notes, prescriptions and vital signs, including a patient’s earlier OPD records.', write: 'Start an OPD visit from a checked-in appointment, record vital signs, and write consultation notes and prescriptions.',
+      special: ['Manage OPD visits', 'Complete any OPD visit, and write consultation notes and prescriptions without a doctor profile. Also turns on Write.'] },
+  }],
+  ['Inpatient', {
+    ADMISSION_REQUESTS: { label: 'Admission requests', read: 'See the requests and their status.', write: 'Request an admission for a patient.',
+      special: ['Handle requests', 'Assign a bed to a request, or reject or cancel it.'] },
+    ADMISSIONS: { label: 'Admissions', read: 'See admitted patients, their profiles and bed history.', write: 'Admit a patient and transfer them to another bed.', note: 'Discharging a patient is under Discharges.' },
+    WARDS_BEDS: { label: 'Wards & beds', read: 'See the wards and which beds are free.', write: 'Mark an empty bed as available, being cleaned or under maintenance.' },
+    NURSE_ASSIGNMENTS: { label: 'Nurse assignments', read: 'See which nurse has each patient on each shift. Nurses also see their own shifts.', write: 'Set the weekly schedules of nurses, assign them to patients and choose who covers when a nurse is away.' },
+    STAFF_LEAVE: { label: 'Staff leave', read: 'Doctors and nurses ask for their own leave and see the answer.', write: 'See the leave of nurses, ask for leave for them, and report an emergency absence.',
+      special: ['Approve leave', 'Approve or decline requests, and add, change or cancel the leave of doctors and nurses.'] },
+    VITAL_SIGNS: { label: 'Vital signs', read: 'See the latest and earlier readings.', write: 'Record new readings.' },
+    MEDICATION_ORDERS: { label: 'Medication orders', read: 'See what has been ordered for a patient.', write: 'Order a medication, and change, hold, resume or discontinue an order.' },
+    MEDICATION_ADMINISTRATION: { label: 'Medication administration', read: 'See the medication chart and which doses were given.', write: 'Record a dose as given, not given, refused, held or delayed.' },
+    NURSING_TASKS: { label: 'Nursing tasks', read: 'See tasks, care plans and care activities.', write: 'Add a task, and write or update a care plan.',
+      special: ['Carry out tasks', 'Record a task as done or not done, hold, resume or discontinue it, and log a care activity.'] },
+    TREATMENT_PLANS: { label: 'Treatment plans', read: 'See the plan, its earlier versions, orders and activities.', write: 'Write or revise the plan, and add or change its orders and activities.' },
+    PATIENT_ALERTS: { label: 'Patient alerts', read: 'See alerts for all patients.', write: 'Report a concern, respond to an alert and resolve it.',
+      special: ['Acknowledge new alerts', 'Nobody can respond to an alert or resolve it before it is acknowledged.'] },
+    DISCHARGES: { label: 'Discharges', read: 'See the discharge request and its checklist.', write: 'Request a discharge and update that request.',
+      special: ['Discharge the patient', 'Tick off the checklist and complete the discharge.'] },
+    LABS_IMAGING: { label: 'Order labs & imaging', note: 'Not built yet, so there is nothing to turn on.' },
+  }],
+  ['Administration', {
+    USER_ACCOUNTS: { label: 'User accounts', read: 'See the list of accounts and each account.', special: ['Control accounts', 'Reset a password, and activate or deactivate an account.'], note: 'Only a super admin can create an account.' },
+    EMPLOYEES: { label: 'Employees', read: 'See the list of employees, each record and its documents.', write: 'Update employee details, photo and documents, and create or update doctor and nurse profiles.',
+      special: ['Change a person’s role', 'The role decides everything that person can do in the system.'] },
+    ROLES_PERMISSIONS: { label: 'Roles & permissions', read: 'See what each role can do.', special: ['Change permissions', 'Turn permissions on and off on this page.'] },
+    WARD_ROOM_SETUP: { label: 'Ward & room setup', read: 'See how wards, rooms and beds are set up.', special: ['Change the setup', 'Add and change wards, rooms and beds.'] },
+    AUDIT_LOGS: { label: 'Audit logs', read: 'See who did what, and when. Nobody can change it.' },
+  }],
+];
