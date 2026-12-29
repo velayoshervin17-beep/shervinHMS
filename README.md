@@ -15,8 +15,9 @@ npm run build    # production build in dist/
 ```
 
 The dev server forwards `/api` to Spring Boot at `http://localhost:8080`, so start the backend first.
-Set `HMS_API_TARGET` before `npm run dev` if the backend runs on another address. For a build that is served from
-a different address than the backend, set `VITE_API_URL`.
+Set `HMS_API_TARGET` before `npm run dev` if the backend runs on another address. On Netlify,
+set `VITE_API_URL` to the backend's address (no `/api` at the end); the build tells Netlify to forward `/api` there.
+Deploy again after changing it.
 
 ## Signing in and permissions
 

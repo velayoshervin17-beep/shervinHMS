@@ -1,5 +1,3 @@
-import { API_BASE_URL } from './constant';
-
 // The sign-in token is in a cookie that the browser sends by itself and JavaScript cannot read.
 // This number changes at every sign-in and sign-out, so a late answer to an earlier session can be ignored.
 let session = 0;
@@ -27,7 +25,7 @@ export async function request(path, { method = 'GET', body, auth = true } = {}) 
 
   let res;
   try {
-    res = await fetch(`${API_BASE_URL}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    res = await fetch(path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
   } catch {
     throw new ApiError(0, 'Cannot reach the server. Check your connection and try again.');
   }

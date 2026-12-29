@@ -1,6 +1,5 @@
 // Every backend address the app can call, in one place. Endpoints with an ID are functions.
-// VITE_API_URL stays empty when React and the backend share one address (see the proxy in vite.config.js).
-export const API_BASE_URL = import.meta.env.VITE_API_URL ?? '';
+// Paths have no host: /api is forwarded to the backend, whose address is VITE_API_URL (see vite.config.js).
 
 export const HOSPITAL_NAME = 'Northbridge General Hospital';
 
