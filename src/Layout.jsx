@@ -32,7 +32,7 @@ export default function Layout({ onGuestView }) {
   return (
     <QueryClientProvider client={client}><NotificationProvider><div className="app">
       <aside className="side">
-        <div className="brand"><span className="logo"><Icon n="heart" /></span><div>Northbridge HMS<small>{HOSPITAL_NAME}</small></div></div>
+        <div className="brand"><span className="logo"><Icon n="heart-pulse" /></span><div>ShervinHMS<small>Hospital Management System</small></div></div>
         {menuFor(auth).map(g => <div key={g.section}><div className="nl">{g.section}</div>
           {g.items.map(i => (
             <NavLink key={i.path} to={i.path} end={['/', '/appointments', '/admissions', '/wards'].includes(i.path)} className={({ isActive }) => `ni${isActive ? ' on' : ''}`}>

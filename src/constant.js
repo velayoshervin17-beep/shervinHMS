@@ -1,7 +1,7 @@
 // Every backend address the app can call, in one place. Endpoints with an ID are functions.
 // Paths have no host: /api is forwarded to the backend, whose address is VITE_API_URL (see vite.config.js).
 
-export const HOSPITAL_NAME = 'Northbridge General Hospital';
+export const HOSPITAL_NAME = 'ShervinHMS';
 
 export const API = {
   AUTH: {

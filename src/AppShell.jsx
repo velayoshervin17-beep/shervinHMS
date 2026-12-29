@@ -11,7 +11,7 @@ import { Icon } from './ui';
 
 const GUEST_PATHS = ['/', '/login', '/book'];
 
-const Brand = () => <Link to="/" className="brand site-brand"><span className="logo"><Icon n="heart" /></span>Northbridge HMS</Link>;
+const Brand = () => <Link to="/" className="brand site-brand"><span className="logo"><Icon n="heart-pulse" /></span>ShervinHMS</Link>;
 
 function SiteHeader({ signedInUser, onBack }) {
   return (

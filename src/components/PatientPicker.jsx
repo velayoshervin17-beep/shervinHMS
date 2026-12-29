@@ -31,12 +31,13 @@ export default function PatientPicker({ value, onChange, blockAdmitted, blockReq
   return (
     <div className="col" style={{ gap: 8 }}>
       <div className="search"><Icon n="search" s /><input aria-label="Search registered patients" placeholder="Type a name or patient ID" value={q} onChange={e => setQ(e.target.value)} /></div>
+      <div className="sub sm">Search an existing patient, or register a new one.</div>
+      {can('PATIENTS', 'WRITE') && <button type="button" className="reg-new" onClick={() => setAdd(true)}><span className="reg-ic"><Icon n="plus" s /></span><span><b>Register new patient</b><span className="sub sm">Not in the list? Create a patient record now.</span></span></button>}
       {error && <div className="al bad" role="alert">{error.message}</div>}
       {text.length > 1 && data && <div className="picks">
         {data.items.map(p => { const tag = tagOf(p); return (
           <button type="button" key={p.id} className="radio" disabled={checking || Boolean(tag)} onClick={() => onChange(p)}><b>{p.fullName}</b><span className="row">{tag && <span className="tag">{tag}</span>}<span className="sub sm">{p.patientNo} · {ageSex(p)}</span></span></button>); })}
         {!data.items.length && <div className="sub sm">No registered patient matches.</div>}
-        {can('PATIENTS', 'WRITE') && <button type="button" className="radio new" onClick={() => setAdd(true)}><span className="row"><Icon n="plus" s />Register a new patient</span></button>}
       </div>}
       {add && <PatientForm patient={{ ...NEW_PATIENT, ...nameFrom(text) }} onClose={() => setAdd(false)} onSaved={p => { setAdd(false); setQ(''); toast('Patient registered', `${p.fullName} · ${p.patientNo}`); onChange(p); }} />}
     </div>
