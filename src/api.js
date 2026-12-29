@@ -3,16 +3,21 @@
 let session = 0;
 export const currentSession = () => session;
 
-// The backend sets an XSRF-TOKEN cookie and also echoes the current CSRF token in the X-XSRF-TOKEN
-// response header. Preferring the header keeps the token in sync even when the cookie belongs to another
-// origin or rotates between two steps of a flow (such as requesting upload links and completing them).
+// Spring Security's SPA CSRF handler masks the XSRF-TOKEN cookie with XOR and returns that value in the
+// X-XSRF-TOKEN response header. Only that masked value is accepted back; the raw cookie is never a valid header.
+// Fetch a fresh masked token with a GET when we have none or after a CSRF rejection.
 let csrf = null;
 export const newSession = () => { session += 1; csrf = null; };
-const csrfFromCookie = () => document.cookie.split('; ').find(c => c.startsWith('XSRF-TOKEN='))?.slice('XSRF-TOKEN='.length);
-const csrfToken = () => decodeURIComponent(csrf || csrfFromCookie() || '');
 const rememberCsrf = res => {
   const headerToken = res.headers.get('X-XSRF-TOKEN');
   if (headerToken) csrf = headerToken;
+};
+const refreshCsrf = async () => {
+  try {
+    const res = await fetch('/api/me', { method: 'GET', credentials: 'include' });
+    rememberCsrf(res);
+  } catch { /* the caller reports the connection error */ }
+  return csrf;
 };
 const csrfRejected = data => data?.message === 'This page is out of date. Refresh it and try again.';
 
@@ -40,7 +45,7 @@ export async function request(path, { method = 'GET', body, auth = true } = {}) 
   };
   const read = async res => ({ res, data: await res.json().catch(() => null) });
 
-  let sent = csrfToken(); let res; let data;
+  let sent = method === 'GET' ? '' : (csrf || await refreshCsrf() || ''); let res; let data;
   try {
     ({ res, data } = await read(await send(sent)));
   } catch {
@@ -48,12 +53,11 @@ export async function request(path, { method = 'GET', body, auth = true } = {}) 
   }
   rememberCsrf(res);
 
-  // If the token rotated between requests, the failed response carries a fresh one. Retry once with it
-  // before treating the call as a permission denial.
+  // A CSRF-denied response stops before the token header filter, so get a fresh token with a GET and retry once.
   if (res.status === 403 && csrfRejected(data)) {
-    const fresh = res.headers.get('X-XSRF-TOKEN');
+    const fresh = await refreshCsrf();
     if (fresh && fresh !== sent) {
-      csrf = fresh; sent = fresh;
+      sent = fresh;
       try {
         ({ res, data } = await read(await send(sent)));
       } catch {
